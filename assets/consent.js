@@ -2,7 +2,7 @@
  * Arira AI — cookie consent, consent-gated analytics, and on-device data deletion.
  *
  * Engine: CookieConsent v3 (MIT, github.com/orestbida/cookieconsent), self-hosted in /assets/vendor/cookieconsent/.
- * Analytics: PostHog, self-hosted on Arira's AWS (signals.ariraai.com). Nothing loads until the visitor opts in.
+ * Analytics: PostHog Cloud, US region (us.i.posthog.com), project "ariraai.com". Nothing loads until the visitor opts in.
  *
  * Categories
  *   necessary        always on — stores the consent choice itself (cc_cookie)
@@ -10,15 +10,16 @@
  *   personalisation  lets Arira link an identity the visitor gives (e.g. email) to their visits
  *
  * Bump CONSENT_REVISION whenever a new cookie, tool or purpose is added: every visitor is asked again.
- * Set POSTHOG.key once the self-hosted PostHog project exists. While it is empty, no analytics code loads.
+ * POSTHOG.key is the project token (public by design). While it is empty, no analytics code loads.
  */
 (function () {
   'use strict';
 
-  var CONSENT_REVISION = 1;
+  var CONSENT_REVISION = 2;   // 2: analytics moved from self-hosted PostHog to PostHog Cloud (US)
   var POSTHOG = {
-    key: 'phc_rLrkCEMmTtsPMLrf9LNK2ThdqhXT6y5XRoxNEXd6dBBV',                                   // project API key from signals.ariraai.com → Project settings
-    host: 'https://signals.ariraai.com'
+    key: 'phc_oyusujYVzV7efiMsQ6JVKbh6jexVsBRQkD95kPe4i4rL',  // us.posthog.com (login posthog@ariraai.com) → project ariraai.com → Settings → Project token
+    host: 'https://us.i.posthog.com',
+    ui: 'https://us.posthog.com'
   };
   var POLICY_URL = '/legal/cookies/';
   var REQUESTS_URL = '/legal/data-deletion/';
@@ -33,6 +34,7 @@
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset get_distinct_id isFeatureEnabled onFeatureFlags getFeatureFlag reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     window.posthog.init(POSTHOG.key, {
       api_host: POSTHOG.host,
+      ui_host: POSTHOG.ui,
       person_profiles: 'always',
       persistence: 'localStorage+cookie',
       capture_pageview: true,
@@ -238,7 +240,7 @@
                 },
                 {
                   title: 'Analytics',
-                  description: 'Counts visits and shows which pages and Agentflows people read, using PostHog on our own infrastructure. Gives your browser a random visitor ID. No advertising.',
+                  description: 'Counts visits and shows which pages and Agentflows people read, using PostHog Cloud, hosted in the US. Gives your browser a random visitor ID. No advertising.',
                   linkedCategory: 'analytics',
                   cookieTable: {
                     headers: { name: 'Cookie', domain: 'Set by', desc: 'Purpose', exp: 'Expires' },

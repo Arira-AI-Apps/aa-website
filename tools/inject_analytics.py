@@ -5,7 +5,7 @@ those two scripts. The live server serves the repo exactly as committed: nothing
 added on the server any more, so a page that skips this step goes live without analytics."""
 import re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-POSTHOG_KEY = 'phc_rLrkCEMmTtsPMLrf9LNK2ThdqhXT6y5XRoxNEXd6dBBV'  # public client key, served in every page
+POSTHOG_KEY = 'phc_oyusujYVzV7efiMsQ6JVKbh6jexVsBRQkD95kPe4i4rL'  # public client key, served in every page
 
 c = ROOT / "assets" / "consent.js"
 if c.exists():
