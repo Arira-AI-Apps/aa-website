@@ -52,7 +52,7 @@ if c.exists():
 CONSENT_TAGS = ('<link rel="stylesheet" href="/assets/vendor/cookieconsent/cookieconsent.css">'
                 '<link rel="stylesheet" href="/assets/consent.css">'
                 '<script defer src="/assets/vendor/cookieconsent/cookieconsent.umd.js"></script>'
-                '<script defer src="/assets/consent.js"></script>')
+                '<script defer src="/assets/consent.js?v=2"></script>')  # bump ?v= with CONSENT_REVISION so browsers drop the cached copy
 ID_TAG = '<script defer src="/_identify.js"></script>'
 GA_TAG = '<script defer src="/_ga.js"></script>'
 for f in ROOT.rglob("*.html"):
